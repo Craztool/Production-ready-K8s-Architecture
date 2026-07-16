@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-svc
+  labels:
+    app: postgres
+spec:
+  clusterIP: None # <--- Главная фишка Headless сервиса!
+  ports:
+    - port: 5432 # Стандартный порт PostgreSQL
+      targetPort: 5432
+  selector:
+    app: postgres
